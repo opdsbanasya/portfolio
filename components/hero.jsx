@@ -6,6 +6,7 @@ import { ArrowDown, Sparkles } from "lucide-react";
 import MagneticButton from "./MagneticButton";
 import RajasthaniAvatar from "./RajasthaniAvatar";
 import JaipurBackgroundPattern from "./JaipurBackgroundPattern";
+import HeroDiwali from "./diwali/HeroDiwali";
 
 export default function Hero() {
   const containerRef = useRef(null);
@@ -25,13 +26,14 @@ export default function Hero() {
     >
       {/* Jaipur Heritage + Cyber Background Effects */}
       <JaipurBackgroundPattern />
+      <HeroDiwali />
 
       <motion.div
         style={{ y, opacity }}
         className="container mx-auto px-4 max-w-7xl z-10 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8"
       >
         {/* Left Side: Modern Bold Typography & Intro */}
-        <div className="flex-1 text-center lg:text-left flex flex-col items-center lg:items-start max-w-2xl">
+        <div className="flex-1 w-full min-w-0 text-center lg:text-left flex flex-col items-center lg:items-start max-w-2xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

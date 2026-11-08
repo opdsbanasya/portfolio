@@ -1,11 +1,13 @@
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import "./globals.css"
+import "../styles/diwali.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import Navbar from "@/components/navbar"
 import LenisProvider from "@/components/LenisProvider"
 import CustomCursor from "@/components/CustomCursor"
 import EasterEggRAM from "@/components/EasterEggRAM"
+import DiwaliExperience, { DiwaliProvider } from "@/components/diwali/DiwaliExperience"
 
 /**
  * @type {import('next').Metadata}
@@ -29,12 +31,15 @@ export default function RootLayout({ children }) {
     <html lang="en" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body className={`${GeistSans.className} antialiased bg-black text-slate-100 cursor-none selection:bg-[#D4A017]/30 selection:text-amber-200`}>
         <ThemeProvider attribute="class" defaultTheme="dark">
-          <LenisProvider>
-            <CustomCursor />
-            <EasterEggRAM />
-            <Navbar />
-            {children}
-          </LenisProvider>
+          <DiwaliProvider>
+            <LenisProvider>
+              <CustomCursor />
+              <EasterEggRAM />
+              <DiwaliExperience />
+              <Navbar />
+              {children}
+            </LenisProvider>
+          </DiwaliProvider>
         </ThemeProvider>
       </body>
     </html>
