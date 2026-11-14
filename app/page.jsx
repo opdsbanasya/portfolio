@@ -5,7 +5,6 @@ import Experience from "@/components/experience"
 import ParallaxProjects from "@/components/ParallaxProjects"
 import Pricing from "@/components/Pricing"
 import Contact from "@/components/contact"
-import DiwaliGreeting from "@/components/diwali/DiwaliGreeting"
 import Footer from "@/components/footer"
 
 /**
@@ -34,9 +33,6 @@ export default function Home() {
 
       {/* Contact and Footer */}
       <Contact />
-
-      {/* Compact Diwali greeting just before the footer */}
-      <DiwaliGreeting />
       <Footer />
     </main>
   )

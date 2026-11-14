@@ -4,7 +4,6 @@ import { useState, useEffect } from "react"
 import { Menu, X } from "lucide-react"
 import { KineticText } from "@/components/ui/kinetic-text"
 import Link from "next/link"
-import DiwaliToggle from "@/components/diwali/DiwaliToggle"
 
 const navItems = [
   { name: "Home", href: "/" },
@@ -93,33 +92,29 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="flex items-center gap-3 lg:gap-4">
-          <nav className="hidden lg:flex space-x-8">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={`text-sm font-medium transition-colors hover:text-[#D4A017] ${activeSection === item.href.substring(1)
-                    ? "text-[#D4A017] border-b-2 border-[#D4A017]"
-                    : "text-slate-300"
-                  }`}
-                onClick={(e) => handleNavClick(e, item.href)}
-              >
-                <KineticText as="span" text={item.name} className="mx-1" />
-              </Link>
-            ))}
-          </nav>
+        <nav className="hidden lg:flex space-x-8">
+          {navItems.map((item) => (
+            <Link
+              key={item.name}
+              href={item.href}
+              className={`text-sm font-medium transition-colors hover:text-[#D4A017] ${activeSection === item.href.substring(1)
+                  ? "text-[#D4A017] border-b-2 border-[#D4A017]"
+                  : "text-slate-300"
+                }`}
+              onClick={(e) => handleNavClick(e, item.href)}
+            >
+              <KineticText as="span" text={item.name} className="mx-1" />
+            </Link>
+          ))}
+        </nav>
 
-          <DiwaliToggle />
-
-          <button
-            className="lg:hidden text-slate-300 hover:text-yellow-400 transition-colors"
-            onClick={toggleMenu}
-            aria-label={isOpen ? "Close menu" : "Open menu"}
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
+        <button
+          className="lg:hidden text-slate-300 hover:text-yellow-400 transition-colors"
+          onClick={toggleMenu}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+        >
+          {isOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
       </div>
 
       {isOpen && (

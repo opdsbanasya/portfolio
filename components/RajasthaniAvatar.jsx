@@ -13,7 +13,6 @@ import Image from "next/image";
 export default function RajasthaniAvatar() {
   const [greetingIndex, setGreetingIndex] = useState(0);
   const greetings = [
-    { text: "Happy Diwali 🪔", sub: "A festival of lights & joy" },
     { text: "राम राम सा 👋", sub: "Click to toggle greeting" },
     { text: "खम्मा घणी सा 🙏", sub: "Padharo Mhare Desh" },
     { text: "Namaste, I'm Dharm! ✨", sub: "Full Stack & AI Dev" },

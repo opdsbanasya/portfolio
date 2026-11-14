@@ -6,7 +6,6 @@ import { ArrowDown, Sparkles } from "lucide-react";
 import MagneticButton from "./MagneticButton";
 import RajasthaniAvatar from "./RajasthaniAvatar";
 import JaipurBackgroundPattern from "./JaipurBackgroundPattern";
-import HeroDiwali from "./diwali/HeroDiwali";
 
 export default function Hero() {
   const containerRef = useRef(null);
@@ -26,7 +25,6 @@ export default function Hero() {
     >
       {/* Jaipur Heritage + Cyber Background Effects */}
       <JaipurBackgroundPattern />
-      <HeroDiwali />
 
       <motion.div
         style={{ y, opacity }}
