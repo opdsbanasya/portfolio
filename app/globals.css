@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+/* [WINTER-THEME] Scoped seasonal Jaipur Winter Evening styles */
+@import "../components/seasonal/winter/winter.css";
 
 @custom-variant dark (&:is(.dark *));
 

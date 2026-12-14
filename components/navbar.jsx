@@ -4,6 +4,8 @@ import { useState, useEffect } from "react"
 import { Menu, X } from "lucide-react"
 import { KineticText } from "@/components/ui/kinetic-text"
 import Link from "next/link"
+// [WINTER-THEME] Seasonal toggle button
+import WinterToggle from "@/components/seasonal/winter/WinterToggle"
 
 const navItems = [
   { name: "Home", href: "/" },
@@ -74,7 +76,7 @@ export default function Navbar() {
       <div className="container mx-auto px-4 py-4 flex justify-between items-center">
         <Link
           href="/"
-          className="group relative flex items-center px-3.5 py-1.5 rounded-xl border border-[#D4A017]/30 hover:border-[#D4A017]/70 bg-black/40 hover:bg-[#D4A017]/5 backdrop-blur-md transition-all duration-300 shadow-[0_0_15px_rgba(212,160,23,0.1)]"
+          className="winter-brand-pill group relative flex items-center px-3.5 py-1.5 rounded-xl border border-[#D4A017]/30 hover:border-[#D4A017]/70 bg-black/40 hover:bg-[#D4A017]/5 backdrop-blur-md transition-all duration-300 shadow-[0_0_15px_rgba(212,160,23,0.1)]"
           onClick={(e) => handleNavClick(e, "#home")}
         >
           {/* Mini Jharokha Arch Crest atop Logo */}
@@ -92,7 +94,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden lg:flex space-x-8">
+        <nav className="hidden lg:flex items-center space-x-8">
           {navItems.map((item) => (
             <Link
               key={item.name}
@@ -106,6 +108,8 @@ export default function Navbar() {
               <KineticText as="span" text={item.name} className="mx-1" />
             </Link>
           ))}
+          {/* [WINTER-THEME] Winter Mode toggle after Contact */}
+          <WinterToggle />
         </nav>
 
         <button
@@ -131,6 +135,10 @@ export default function Navbar() {
                 {item.name}
               </a>
             ))}
+            {/* [WINTER-THEME] Winter Mode toggle in mobile menu */}
+            <div className="pt-2 border-t border-slate-800/80">
+              <WinterToggle showLabel />
+            </div>
           </nav>
         </div>
       )}

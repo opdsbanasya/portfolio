@@ -6,6 +6,9 @@ import Navbar from "@/components/navbar"
 import LenisProvider from "@/components/LenisProvider"
 import CustomCursor from "@/components/CustomCursor"
 import EasterEggRAM from "@/components/EasterEggRAM"
+// [WINTER-THEME] Seasonal Jaipur Winter Evening theme imports
+import { WinterModeProvider } from "@/components/seasonal/winter/WinterModeProvider"
+import WinterAtmosphere from "@/components/seasonal/winter/WinterAtmosphere"
 
 /**
  * @type {import('next').Metadata}
@@ -29,12 +32,16 @@ export default function RootLayout({ children }) {
     <html lang="en" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body className={`${GeistSans.className} antialiased bg-black text-slate-100 cursor-none selection:bg-[#D4A017]/30 selection:text-amber-200`}>
         <ThemeProvider attribute="class" defaultTheme="dark">
-          <LenisProvider>
-            <CustomCursor />
-            <EasterEggRAM />
-            <Navbar />
-            {children}
-          </LenisProvider>
+          {/* [WINTER-THEME] Wrap app in WinterModeProvider & mount ambient canvas */}
+          <WinterModeProvider>
+            <WinterAtmosphere />
+            <LenisProvider>
+              <CustomCursor />
+              <EasterEggRAM />
+              <Navbar />
+              {children}
+            </LenisProvider>
+          </WinterModeProvider>
         </ThemeProvider>
       </body>
     </html>

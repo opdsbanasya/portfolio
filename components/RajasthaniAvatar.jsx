@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { Snowflake, Sparkles } from "lucide-react";
 import Image from "next/image";
+// [WINTER-THEME] Hook for icy-gold Jharokha arch gradient blend
+import { useWinterMode } from "@/components/seasonal/winter/WinterModeProvider";
 
 /**
  * 3D-styled Animated Rajasthani Royal Lion Mascot
@@ -12,6 +14,9 @@ import Image from "next/image";
  */
 export default function RajasthaniAvatar() {
   const [greetingIndex, setGreetingIndex] = useState(0);
+  // [WINTER-THEME] Enable subtle ice-blue gradient blend on arch when active
+  const { enabled: winterEnabled, mounted: winterMounted } = useWinterMode();
+  const useWinterArch = winterMounted && winterEnabled;
   const greetings = [
     { text: "राम राम सा 👋", sub: "Click to toggle greeting" },
     { text: "खम्मा घणी सा 🙏", sub: "Padharo Mhare Desh" },
@@ -71,13 +76,25 @@ export default function RajasthaniAvatar() {
               <stop offset="70%" stopColor="#D4A017" stopOpacity="0.15" />
               <stop offset="100%" stopColor="#D4A017" stopOpacity="0" />
             </linearGradient>
+            {/* [WINTER-THEME] Subtle ice-blue (#bae6fd) to amber-gold (#f59e0b) arch blend */}
+            <linearGradient id="archWinterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#bae6fd" stopOpacity="0.5" />
+              <stop offset="28%" stopColor="#f59e0b" stopOpacity="0.78" />
+              <stop offset="65%" stopColor="#D4A017" stopOpacity="0.5" />
+              <stop offset="100%" stopColor="#D4A017" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="innerArchWinterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#bae6fd" stopOpacity="0.32" />
+              <stop offset="40%" stopColor="#f59e0b" stopOpacity="0.3" />
+              <stop offset="100%" stopColor="#D4A017" stopOpacity="0" />
+            </linearGradient>
           </defs>
 
           {/* Outer Royal Mehrab Arch (Wider than mascot, clears pagdi & elbows, opens gracefully to floor) */}
           <path
             d="M 24 530 V 200 C 24 110, 80 50, 190 18 C 300 50, 356 110, 356 200 V 530"
             fill="none"
-            stroke="url(#archGoldGrad)"
+            stroke={useWinterArch ? "url(#archWinterGrad)" : "url(#archGoldGrad)"}
             strokeWidth="1.5"
             strokeDasharray="6 6"
             strokeLinecap="round"
@@ -87,7 +104,7 @@ export default function RajasthaniAvatar() {
           <path
             d="M 44 530 V 210 C 44 130, 95 75, 190 42 C 285 75, 336 130, 336 210 V 530"
             fill="none"
-            stroke="url(#innerArchGrad)"
+            stroke={useWinterArch ? "url(#innerArchWinterGrad)" : "url(#innerArchGrad)"}
             strokeWidth="1"
             strokeDasharray="4 6"
             strokeLinecap="round"
@@ -107,7 +124,7 @@ export default function RajasthaniAvatar() {
         {/* 3D Royal Lion Mascot Image */}
         <div className="relative w-full h-full flex items-center justify-center z-10">
           <Image
-            src="/royal_mascot.png"
+            src="/winter_royal_mascot.png"
             alt="Royal Rajasthani Mascot"
             width={1024}
             height={1536}
@@ -122,10 +139,14 @@ export default function RajasthaniAvatar() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.8 }}
-        className="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-xs text-slate-300 font-mono"
+        className="winter-location-pill mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-xs text-slate-300 font-mono transition-all duration-300"
       >
         <span className="w-2 h-2 rounded-full bg-[#D4A017] animate-ping" />
         <span>Jaipur, Rajasthan 🇮🇳</span>
+        {/* [WINTER-THEME] Subtle winter night snowflake indicator */}
+        <span className="winter-location-indicator" aria-hidden="true">
+          <Snowflake size={12} className="text-sky-200/85" />
+        </span>
       </motion.div>
     </div>
   );

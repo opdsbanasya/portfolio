@@ -1,0 +1,88 @@
+/* [WINTER-THEME] Jaipur Winter Evening scoped styles.
+ * Every rule is gated by html[data-winter="on"] so toggling Winter Mode OFF
+ * restores the exact default dark-gold aesthetic with zero layout shift.
+ */
+
+/* Status badge ("Available for new opportunities") & Brand pill (<opdsbanasya />) */
+html[data-winter="on"] .winter-status-badge,
+html[data-winter="on"] .winter-brand-pill {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(186, 230, 253, 0.2);
+  box-shadow:
+    0 0 15px rgba(186, 230, 253, 0.08),
+    inset 0 1px 0 rgba(224, 242, 254, 0.12);
+}
+
+html[data-winter="on"] .winter-brand-pill:hover {
+  border-color: rgba(186, 230, 253, 0.35);
+  box-shadow:
+    0 0 18px rgba(186, 230, 253, 0.14),
+    0 0 12px rgba(212, 160, 23, 0.12),
+    inset 0 1px 0 rgba(224, 242, 254, 0.18);
+}
+
+/* Location pill ("Jaipur, Rajasthan") */
+html[data-winter="on"] .winter-location-pill {
+  border-color: rgba(186, 230, 253, 0.22);
+  background-color: rgba(186, 230, 253, 0.06);
+  box-shadow:
+    0 0 15px rgba(186, 230, 253, 0.09),
+    inset 0 1px 0 rgba(224, 242, 254, 0.1);
+}
+
+.winter-location-indicator {
+  display: none;
+}
+
+html[data-winter="on"] .winter-location-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Crystalline frost shimmer sweep on Hero CTA buttons */
+html[data-winter="on"] .winter-cta-shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+html[data-winter="on"] .winter-cta-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(224, 242, 254, 0.28) 45%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(186, 230, 253, 0.22) 55%,
+    transparent 80%
+  );
+  transform: translateX(-130%) skewX(-18deg);
+  opacity: 0;
+}
+
+html[data-winter="on"] .winter-cta-shimmer:hover::after {
+  opacity: 1;
+  animation: winter-frost-sweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes winter-frost-sweep {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(130%) skewX(-18deg);
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html[data-winter="on"] .winter-cta-shimmer:hover::after {
+    animation: none;
+    opacity: 0;
+  }
+}

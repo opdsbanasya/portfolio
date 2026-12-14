@@ -36,7 +36,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-amber-500/20 bg-amber-500/5 backdrop-blur-md shadow-[0_0_15px_rgba(212,160,23,0.15)]"
+            className="winter-status-badge mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-amber-500/20 bg-amber-500/5 backdrop-blur-md shadow-[0_0_15px_rgba(212,160,23,0.15)] transition-all duration-300"
           >
             <span className="w-2 h-2 rounded-full bg-[#D4A017] animate-pulse"></span>
             <span className="text-xs sm:text-sm font-mono text-amber-200/90 tracking-wide">
@@ -94,13 +94,13 @@ export default function Hero() {
           >
             <MagneticButton
               href="#projects"
-              className="w-full sm:w-auto px-8 py-4 bg-[#D4A017] hover:bg-[#e2ad23] text-black rounded-full font-semibold tracking-wide transition-all shadow-[0_0_25px_rgba(212,160,23,0.3)] hover:scale-105"
+              className="winter-cta-shimmer w-full sm:w-auto px-8 py-4 bg-[#D4A017] hover:bg-[#e2ad23] text-black rounded-full font-semibold tracking-wide transition-all shadow-[0_0_25px_rgba(212,160,23,0.3)] hover:scale-105"
             >
               Explore Work
             </MagneticButton>
             <MagneticButton
               href="#contact"
-              className="w-full sm:w-auto px-8 py-4 bg-transparent border border-white/20 hover:border-[#D4A017]/60 text-white rounded-full font-semibold tracking-wide hover:bg-white/5 transition-colors"
+              className="winter-cta-shimmer w-full sm:w-auto px-8 py-4 bg-transparent border border-white/20 hover:border-[#D4A017]/60 text-white rounded-full font-semibold tracking-wide hover:bg-white/5 transition-colors"
             >
               Let's Talk
             </MagneticButton>
